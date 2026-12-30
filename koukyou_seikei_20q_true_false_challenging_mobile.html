@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173b63">
+<meta name="mobile-web-app-capable" content="yes">
+<title>公共・政治・経済 ○×一問一答（発展版）</title>
+<style>
+:root{--navy:#173b63;--blue:#2563a6;--pale:#eef4fb;--ink:#1e293b;--muted:#64748b;--line:#d8e1ec;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+.wrap{max-width:850px;margin:0 auto;padding:22px 16px 48px}.brand{color:var(--navy);font-size:14px;font-weight:700;letter-spacing:.04em}
+h1{font-size:clamp(23px,4vw,32px);line-height:1.3;margin:8px 0 10px;color:#102a48}
+.lead{color:#526277;margin:0 0 20px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 8px 24px #1e3a5f0b}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font-weight:700}
+.primary{background:var(--navy);color:white;min-width:180px}.secondary{background:#e9eff6;color:#183654}.danger{background:#fce8e8;color:#991b1b}
+button:disabled{opacity:.5;cursor:not-allowed}.center{text-align:center}.start-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:var(--pale);padding:12px;border-radius:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--navy)}
+.small{font-size:13px;color:var(--muted)}.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.progress{height:8px;background:#e7edf4;border-radius:99px;overflow:hidden;margin:12px 0 22px}.bar{height:100%;background:#3679bd;width:0;transition:width .2s}
+.qnum{font-size:13px;color:var(--blue);font-weight:800;letter-spacing:.04em}.chapter{font-size:12px;color:#60758c;margin:5px 0 14px}
+.question{font-size:clamp(18px,3vw,23px);font-weight:700;line-height:1.65;margin:0 0 22px;white-space:pre-wrap}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;text-align:center;background:#f8fafc;border:1.5px solid #dbe4ee;color:#1e293b;padding:14px 15px;transition:.15s}
+.choice:hover:not(:disabled){border-color:#6b9bc9;background:#f0f6fc}.choice .letter{flex:0 0 38px;height:38px;border-radius:50%;background:#e4edf7;color:#244b72;display:grid;place-items:center;font-weight:800}
+.choice.correct{border-color:#16a34a;background:#effaf2;color:#14532d}.choice.wrong{border-color:#dc2626;background:#fff1f1;color:#991b1b}
+.feedback{margin-top:20px;padding:16px;border-radius:13px}.feedback.good{background:#edf9f0;border:1px solid #b7e2c1;color:#14532d}.feedback.bad{background:#fff1f1;border:1px solid #f1baba;color:#991b1b}
+.feedback strong{font-size:20px}.explain{margin:8px 0 0;color:#29394d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{flex:1}
+.result-score{font-size:42px;font-weight:800;color:var(--navy);margin:8px}
+.review{margin-top:20px;text-align:left}.review details{border-top:1px solid var(--line);padding:12px 0}.review summary{font-weight:700;cursor:pointer}
+.notice{background:#fff8e6;border:1px solid #f2d48b;border-radius:12px;padding:12px 14px;color:#78520b;font-size:13px;margin-top:15px}
+/* スマートフォン・タッチ操作向け */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.choice{min-height:76px;font-size:18px;line-height:1.45;overflow-wrap:anywhere}
+.choice .letter{flex-shrink:0}
+@media(max-width:600px){
+  .wrap{width:100%;padding:calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
+  .panel{padding:18px 15px;border-radius:15px}
+  h1{font-size:24px}
+  .question{font-size:19px;line-height:1.7}
+  .choices{grid-template-columns:1fr 1fr;gap:10px}
+  .choice{padding:15px 8px;min-height:76px}
+  .choice .letter{width:36px;height:36px;flex-basis:36px}
+  .stats{gap:7px}
+  .stat{padding:9px 5px}
+  .stat b{font-size:19px}
+  .actions{flex-direction:column;gap:9px}
+  .actions button,.start-actions button{width:100%;min-height:50px}
+  .start-actions{flex-direction:column}
+  .topline{font-size:13px}
+}
+@media(hover:none) and (pointer:coarse){
+  button{min-height:48px}
+  .choice:active:not(:disabled){transform:scale(.99);background:#eaf2fa}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">高校 公共・政治・経済</div>
+  <h1>頻出キーワード ○×一問一答</h1>
+  <p class="lead">全200問から毎回最大20問を出題。提示された答えが正しいか、○か×で判断します。誤答候補は原則として同じ章・同じ種類から選びます。</p>
+
+  <section id="home" class="panel">
+    <div class="center">
+      <h2>準備はできましたか？</h2>
+      <p>「スタート」を押すと、まだ出題されていない問題からランダムに出題します。誤答の答えも、できるだけ同じ章の人名・制度名・法律名・条文など、同じ種類から選ばれます。</p>
+      <div class="stats">
+        <div class="stat"><b id="remaining">200</b><span class="small">未出題</span></div>
+        <div class="stat"><b id="totalCorrect">0</b><span class="small">正答数</span></div>
+        <div class="stat"><b id="totalWrong">0</b><span class="small">誤答数</span></div>
+      </div>
+      <div class="start-actions"><button class="primary" id="startBtn">スタート</button><button class="secondary" id="historyBtn">学習履歴を見る</button></div>
+      <div class="notice" id="storageNotice">○×形式の出題・正答・誤答の記録はブラウザ内に保存されます。同じブラウザ・端末で利用してください。別の端末やブラウザとは共有されません。</div>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="topline"><span id="progressText">第1問 / 20問</span><span id="scoreText">正解 0 ・ 不正解 0</span></div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+    <div class="qnum" id="qnum"></div><div class="chapter" id="chapter"></div>
+    <p class="question" id="question"></p>
+    <div class="choices" id="choices"></div>
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+    <div class="actions hidden" id="quizActions"><button class="primary" id="nextBtn">次の問題へ進む</button><button class="secondary" id="endBtn">終わる</button></div>
+  </section>
+
+  <section id="result" class="panel hidden center">
+    <h2>今回の結果</h2><div class="result-score" id="resultScore">0 / 20</div><p id="resultMessage"></p>
+    <div class="stats"><div class="stat"><b id="sessionCorrect">0</b><span class="small">正答</span></div><div class="stat"><b id="sessionWrong">0</b><span class="small">誤答</span></div><div class="stat"><b id="sessionRate">0%</b><span class="small">正答率</span></div></div>
+    <div class="start-actions"><button class="primary" id="homeBtn">ホームへ戻る</button><button class="secondary" id="againBtn">次のセットに挑戦</button></div>
+    <div class="review" id="review"></div>
+  </section>
+
+  <section id="history" class="panel hidden">
+    <h2>学習履歴</h2><div class="stats"><div class="stat"><b id="hAsked">0</b><span class="small">出題済み</span></div><div class="stat"><b id="hCorrect">0</b><span class="small">正答</span></div><div class="stat"><b id="hWrong">0</b><span class="small">誤答</span></div></div>
+    <p class="small">問題ごとの最新の正誤と、これまでの出題回数を表示します。</p><div id="historyList"></div>
+    <div class="actions"><button class="secondary" id="historyBack">戻る</button><button class="danger" id="resetBtn">履歴をリセット</button></div>
+  </section>
+</div>
+<script>
+const QUESTIONS = [{"id": 1, "chapter": "第1章：民主政治と政治思想", "question": "国王の権力は神から与えられたものであり、人民はこれに従わなければならないとする絶対王政期の政治思想を何というか。", "answer": "王権神授説", "kind": "other"}, {"id": 2, "chapter": "第1章：民主政治と政治思想", "question": "人が生まれながらにして持ち、他人に譲渡できない生命・自由・財産などの権利を何というか。", "answer": "自然権", "kind": "concept:権"}, {"id": 3, "chapter": "第1章：民主政治と政治思想", "question": "人々が自らの自然権を守るために契約を結んで国家を形成したとする思想を何というか。", "answer": "社会契約説", "kind": "other"}, {"id": 4, "chapter": "第1章：民主政治と政治思想", "question": "『リバイアサン』の著者で、自然状態を「万人の万人に対する闘争」と表現したイギリスの思想家は誰か。", "answer": "ホッブズ", "kind": "person"}, {"id": 5, "chapter": "第1章：民主政治と政治思想", "question": "『統治二論（市民政府二論）』の著者で、政府が信託に反した場合に人民が持つ「抵抗権（革命権）」を主張した思想家は誰か。", "answer": "ロック", "kind": "person"}, {"id": 6, "chapter": "第1章：民主政治と政治思想", "question": "『社会契約論』の著者で、私利私欲を超えた共同の利益を目指す「一般意志」に基づく直接民主制を主張した思想家は誰か。", "answer": "ルソー", "kind": "person"}, {"id": 7, "chapter": "第1章：民主政治と政治思想", "question": "『法の精神』の著者で、権力の乱用を防ぐための三権分立（立法・行政・司法）を説いたフランスの思想家は誰か。", "answer": "モンテスキュー", "kind": "person"}, {"id": 8, "chapter": "第1章：民主政治と政治思想", "question": "国家権力の行使を憲法によって制限し、国民の基本的人権を守るという考え方を何というか。", "answer": "立憲主義", "kind": "concept:主義"}, {"id": 9, "chapter": "第1章：民主政治と政治思想", "question": "憲法の内容や実質的正義よりも「形式的な適法性」を重視し、ナチスドイツの台頭を許す一因となった概念を何というか。", "answer": "法治主義", "kind": "concept:主義"}, {"id": 10, "chapter": "第1章：民主政治と政治思想", "question": "「国王といえども神と法の下にある」というブラクトンの言葉に象徴される、権力者の恣意的な支配を排する原理を何というか。", "answer": "法の支配", "kind": "other"}, {"id": 11, "chapter": "第1章：民主政治と政治思想", "question": "国家の役割を国防や治安維持などの最小限にとどめるべきだとする消極的な国家観を何というか。", "answer": "消極国家（夜警国家）", "kind": "other"}, {"id": 12, "chapter": "第1章：民主政治と政治思想", "question": "国民の経済的平等や生活保障のために、国家が積極的に市場や社会に介入する国家観を何というか。", "answer": "積極国家（福祉国家）", "kind": "other"}, {"id": 13, "chapter": "第1章：民主政治と政治思想", "question": "1689年にイギリスで制定され、王権の制限と議会の権限拡大を認めた法的な権利文書を何というか。", "answer": "権利章典", "kind": "other"}, {"id": 14, "chapter": "第1章：民主政治と政治思想", "question": "1776年に採択され、生命・自由・幸福追求の権利や抵抗権を明記したアメリカの文書を何というか。", "answer": "アメリカ独立宣言", "kind": "law"}, {"id": 15, "chapter": "第1章：民主政治と政治思想", "question": "1789年に採択され、自由・平等・主権在民・所有権の不可侵などを規定したフランスの文書を何というか。", "answer": "フランス人権宣言", "kind": "law"}, {"id": 16, "chapter": "第1章：民主政治と政治思想", "question": "1919年にドイツで制定され、世界で初めて社会権（生存権など）を規定した憲法は何か。", "answer": "ワイマール憲法", "kind": "law"}, {"id": 17, "chapter": "第1章：民主政治と政治思想", "question": "1948年の第3回国連総会で採択された、世界各国の憲法や人権保障の基本規範となった宣言は何か。", "answer": "世界人権宣言", "kind": "law"}, {"id": 18, "chapter": "第1章：民主政治と政治思想", "question": "1966年に国連総会で採択され、世界人権宣言を法的拘束力のある条約として具体化したものは何か。", "answer": "国際人権規約", "kind": "law"}, {"id": 19, "chapter": "第1章：民主政治と政治思想", "question": "J.S.ミルが『自由論』で警告した、多数派の意見によって少数派の自由が不当に侵害される危険性を何というか。", "answer": "多数の専制", "kind": "other"}, {"id": 20, "chapter": "第1章：民主政治と政治思想", "question": "ロールズが『正義論』で唱えた、自身の社会的立場や能力についての知識を覆い隠した仮想的な公正の状態を何というか。", "answer": "無知のヴェール", "kind": "other"}, {"id": 21, "chapter": "第1章：民主政治と政治思想", "question": "ハーバーマスが主張した、人々が対話を通じて偏見なく合意を形成する理性を何というか。", "answer": "コミュニケーション的合理性", "kind": "other"}, {"id": 22, "chapter": "第1章：民主政治と政治思想", "question": "アマルティア・センが唱えた、人が自分らしく生きるために「実際にできること」や「なし得ること」の潜在能力を何というか。", "answer": "ケイパビリティ", "kind": "other"}, {"id": 23, "chapter": "第1章：民主政治と政治思想", "question": "アリストテレスが人間を社会的・政治的共同体の中でしか生きられない存在として表現した言葉は何か。", "answer": "ポリス的（政治的）動物", "kind": "other"}, {"id": 24, "chapter": "第1章：民主政治と政治思想", "question": "権力を握る者が国民ではなく、一人の君主や一部のエリートに集中している政治体制を何というか。", "answer": "専制政治（権力政治）", "kind": "other"}, {"id": 25, "chapter": "第1章：民主政治と政治思想", "question": "すべての市民が直接議会に参加して意思決定を行う民主政治の形態を何というか。", "answer": "直接民主制", "kind": "other"}, {"id": 26, "chapter": "第1章：民主政治と政治思想", "question": "国民が選んだ代表者を通じて間接的に政治意思を決定する制度を何というか。", "answer": "間接民主制（代議制）", "kind": "other"}, {"id": 27, "chapter": "第1章：民主政治と政治思想", "question": "1215年にイギリスで国王ジョンに認めさせ、絶対王権の制限の始まりとなった文書は何か。", "answer": "マグナ・カルタ（大憲章）", "kind": "other"}, {"id": 28, "chapter": "第1章：民主政治と政治思想", "question": "1628年にエドワード・コークらが主導し、国王チャールズ1世に提出した権利の文書は何か。", "answer": "権利請願", "kind": "other"}, {"id": 29, "chapter": "第1章：民主政治と政治思想", "question": "国政の最高決定権が主権者である国民に存するという原理を何というか。", "answer": "国民主権", "kind": "concept:権"}, {"id": 30, "chapter": "第1章：民主政治と政治思想", "question": "社会の秩序や個人の権利を守るために、国家が合法的に行使できる強制力を何というか。", "answer": "政治権力（国家権力）", "kind": "other"}, {"id": 31, "chapter": "第2章：日本国憲法と基本的人権", "question": "1947年5月3日に施行された日本の現行憲法の名称は何か。", "answer": "日本国憲法", "kind": "law"}, {"id": 32, "chapter": "第2章：日本国憲法と基本的人権", "question": "日本国憲法の三大原理とは、「国民主権」「基本的人権の尊重」とあと一つは何か。", "answer": "平和主義", "kind": "concept:主義"}, {"id": 33, "chapter": "第2章：日本国憲法と基本的人権", "question": "1889年に制定され、天皇が主権者として臣民に授ける形式をとった憲法は何か。", "answer": "大日本帝国憲法（明治憲法）", "kind": "law"}, {"id": 34, "chapter": "第2章：日本国憲法と基本的人権", "question": "明治憲法において、陸海軍の最高指揮権が天皇に属し、議会や内閣の干渉を受けなかった権限を何というか。", "answer": "統帥権", "kind": "concept:権"}, {"id": 35, "chapter": "第2章：日本国憲法と基本的人権", "question": "明治憲法下で、臣民の権利が「法律の範囲内」でのみ保障されていたことを何というか。", "answer": "法律の留保", "kind": "law"}, {"id": 36, "chapter": "第2章：日本国憲法と基本的人権", "question": "日本国憲法第1条で、天皇は日本国および日本国民統合の何と定められているか。", "answer": "象徴", "kind": "other"}, {"id": 37, "chapter": "第2章：日本国憲法と基本的人権", "question": "天皇が内閣の助言と承認に基づいて行う、形式的・儀礼的な政治的行為を何というか。", "answer": "国政に関する行為（国事行為）", "kind": "other"}, {"id": 38, "chapter": "第2章：日本国憲法と基本的人権", "question": "日本国憲法第9条第1項で放棄されているものは何か。", "answer": "戦争（国権の発動たる戦争）", "kind": "other"}, {"id": 39, "chapter": "第2章：日本国憲法と基本的人権", "question": "日本国憲法第9条第2項で保持しないと定められているものは何か。", "answer": "陸海空軍その他の戦力（戦力の不保持）", "kind": "other"}, {"id": 40, "chapter": "第2章：日本国憲法と基本的人権", "question": "自衛隊の違憲性が問われた際、高度な政治性を有する国家行為は裁判所の審査対象外とした最高裁の判断枠組みを何というか。", "answer": "統治行為論", "kind": "other"}, {"id": 41, "chapter": "第2章：日本国憲法と基本的人権", "question": "個人の尊重と幸福追求権について規定している日本国憲法の条文は何条か。", "answer": "第13条", "kind": "law"}, {"id": 42, "chapter": "第2章：日本国憲法と基本的人権", "question": "性別・人種・信条・社会的身分などによる差別の禁止を規定した憲法第14条の原則を何というか。", "answer": "法の下の平等", "kind": "other"}, {"id": 43, "chapter": "第2章：日本国憲法と基本的人権", "question": "アイヌの人々の民族的自尊の尊重や多文化共生社会の推進を目指して1997年に制定された法律は何か。", "answer": "アイヌ文化振興法（現：アイヌ施策推進法）", "kind": "other"}, {"id": 44, "chapter": "第2章：日本国憲法と基本的人権", "question": "思想・良心の自由を規定している日本国憲法の条文は何条か。", "answer": "第19条", "kind": "law"}, {"id": 45, "chapter": "第2章：日本国憲法と基本的人権", "question": "宗教団体が国家から特権を受けたり、国家が宗教教育を行ったりすることを禁じる原則を何というか。", "answer": "政教分離の原則", "kind": "other"}, {"id": 46, "chapter": "第2章：日本国憲法と基本的人権", "question": "集会・結社・言論・出版などの表現の自由を規定している憲法第21条で、明文禁止されている行為は何か。", "answer": "検閲", "kind": "other"}, {"id": 47, "chapter": "第2章：日本国憲法と基本的人権", "question": "あらかじめ法律で定められた手続きによらなければ処罰されないという、身体の自由に関する原則を何というか。", "answer": "適正手続き（デュー・プロセス・オブ・ロー）", "kind": "other"}, {"id": 48, "chapter": "第2章：日本国憲法と基本的人権", "question": "自分に不利な自白や供述を強制されない権利を何というか。", "answer": "黙秘権（自己負罪拒否特権）", "kind": "other"}, {"id": 49, "chapter": "第2章：日本国憲法と基本的人権", "question": "居住・移転の自由や職業選択の自由、財産権の不可侵などからなる権利の総称を何というか。", "answer": "経済活動の自由", "kind": "other"}, {"id": 50, "chapter": "第2章：日本国憲法と基本的人権", "question": "「健康で文化的な最低限度の生活を営む権利」を定めた憲法第25条の権利を何というか。", "answer": "生存権", "kind": "concept:権"}, {"id": 51, "chapter": "第2章：日本国憲法と基本的人権", "question": "朝日訴訟において、最高裁判所が「憲法第25条は国の道義的・政治的責務を宣言したにとどまる」とした解釈を何というか。", "answer": "プログラム規定説", "kind": "other"}, {"id": 52, "chapter": "第2章：日本国憲法と基本的人権", "question": "労働者の権利を守るための「労働三権」とは、団結権、団体交渉権とあと一つは何か。", "answer": "団体行動権（争議権）", "kind": "other"}, {"id": 53, "chapter": "第2章：日本国憲法と基本的人権", "question": "人権侵害を受けた場合に、国家に対してその是正や補償を求める権利の総称を何というか。", "answer": "受益権（請求権）", "kind": "other"}, {"id": 54, "chapter": "第2章：日本国憲法と基本的人権", "question": "国民が政治に参加する権利（選挙権・被選挙権・国民投票権など）の総称を何というか。", "answer": "参政権", "kind": "concept:権"}, {"id": 55, "chapter": "第2章：日本国憲法と基本的人権", "question": "私生活をみだりに公開されない権利や、自分の情報をコントロールする権利を何というか。", "answer": "プライバシーの権利", "kind": "other"}, {"id": 56, "chapter": "第2章：日本国憲法と基本的人権", "question": "良好な環境の中で生活する権利として主張され、日光権や眺望権なども含まれる新しい人権を何というか。", "answer": "環境権", "kind": "concept:権"}, {"id": 57, "chapter": "第2章：日本国憲法と基本的人権", "question": "大規模な開発事業を行う際に、環境への影響を事前予測・評価することを義務付けた1997年制定の法律は何か。", "answer": "環境アセスメント法（環境影響評価法）", "kind": "other"}, {"id": 58, "chapter": "第2章：日本国憲法と基本的人権", "question": "個人が自分に関する情報の閲覧・訂正・削除を求めたり、インターネット上の過去の情報の削除を求めたりする権利を何というか。", "answer": "「忘れられる権利」（自己情報コントロール権）", "kind": "other"}, {"id": 59, "chapter": "第2章：日本国憲法と基本的人権", "question": "患者が医療行為を受ける際、医師から十分な説明を受けた上で自らの意思で同意を与えることを何というか。", "answer": "インフォームド・コンセント", "kind": "other"}, {"id": 60, "chapter": "第2章：日本国憲法と基本的人権", "question": "終末期医療において、尊厳死など自らの医療選択についての事前意思表示を何というか。", "answer": "リビング・ウィル", "kind": "other"}, {"id": 61, "chapter": "第2章：日本国憲法と基本的人権", "question": "マスメディアから発信される情報を主体的かつ批判的に読み解く能力を何というか。", "answer": "メディア・リテラシー", "kind": "other"}, {"id": 62, "chapter": "第2章：日本国憲法と基本的人権", "question": "国民の三大義務とは、「普通教育を受けさせる義務」「勤労の義務」とあと一つは何か。", "answer": "納税の義務", "kind": "other"}, {"id": 63, "chapter": "第2章：日本国憲法と基本的人権", "question": "公共の福祉による人権の制約について、人権相互の衝突を調整するための実質的な基準を何というか。", "answer": "公共の福祉", "kind": "other"}, {"id": 64, "chapter": "第2章：日本国憲法と基本的人権", "question": "国家機関や事業者が個人のプライバシー情報を不当に収集・利用しないよう規定した2003年成立の法律は何か。", "answer": "個人情報保護法", "kind": "other"}, {"id": 65, "chapter": "第2章：日本国憲法と基本的人権", "question": "犯罪被害者やその家族の権利保護と支援を目的として2004年に制定された基本法は何か。", "answer": "犯罪被害者等基本法", "kind": "other"}, {"id": 66, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "日本国憲法第41条で、国会は「国の唯一の何機関」と定められているか。", "answer": "立法機関", "kind": "system"}, {"id": 67, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "日本国憲法第41条で、国会は「国の何機関」と定められているか。", "answer": "国権の最高機関", "kind": "system"}, {"id": 68, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "国会が衆議院と参議院の二つの議院で構成されている制度を何というか。", "answer": "二院制（両院制）", "kind": "other"}, {"id": 69, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "毎年1回、1月中に招集され、会期が150日間（延長1回可能）の国会を何というか。", "answer": "常会（通常国会）", "kind": "other"}, {"id": 70, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "内閣の決定、またはどちらかの議院の総議員の4分の1以上の要求によって招集される国会を何というか。", "answer": "臨時会（臨時国会）", "kind": "other"}, {"id": 71, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "衆議院解散後の総選挙の日から30日以内に招集され、主に内閣総理大臣の指名を行う国会を何というか。", "answer": "特別会（特別国会）", "kind": "other"}, {"id": 72, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "衆議院が解散されている間に、国に緊急の必要がある場合に内閣の求めで開かれる参議院の集会を何というか。", "answer": "参議院の緊急集会", "kind": "other"}, {"id": 73, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "予算の議決や内閣総理大臣の指名などで、衆議院に参議院より強い権限が与えられていることを何というか。", "answer": "衆議院の優越", "kind": "other"}, {"id": 74, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "衆議院で可決された法律案が参議院で否決された場合、衆議院で再議決されて法律となるための条件は何か。", "answer": "出席議員の3分の2以上の賛成", "kind": "other"}, {"id": 75, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "国政に関する調査を行い、証人の出頭や証言、記録の提出を求めることができる両議院の権限を何というか。", "answer": "国政調査権", "kind": "concept:権"}, {"id": 76, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "裁判官の罷免の訴追を受けた事件を裁判するために、国会議員で構成される機関を何というか。", "answer": "弾劾裁判所", "kind": "other"}, {"id": 77, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "議員の特権のうち、会期中に逮捕されない権利を何というか。", "answer": "不逮捕特権", "kind": "concept:権"}, {"id": 78, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "議員の特権のうち、院内での発言や表決について院外で法的責任を問われない権利を何というか。", "answer": "免責特権", "kind": "concept:権"}, {"id": 79, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "内閣が国会の信任に基づいて成立し、国会に対して連帯して責任を負う政治制度を何というか。", "answer": "議院内閣制", "kind": "other"}, {"id": 80, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "衆議院で内閣不信任決議案が可決された場合、内閣がとらなければならない二つの選択肢は何か。", "answer": "10日以内に衆議院を解散するか、内閣総辞職する", "kind": "other"}, {"id": 81, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "内閣総理大臣が欠けたとき、または衆議院議員総選挙の後に初めて特別会が招集されたときに行われる手続きは何か。", "answer": "内閣総辞職", "kind": "other"}, {"id": 82, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "内閣総理大臣その他の国務大臣が文民でなければならないとする憲法第66条の規定を何というか。", "answer": "文民条項", "kind": "law"}, {"id": 83, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "社会の変化に伴い、各省庁の行政権限や職員規模が肥大化・複雑化している状態を何というか。", "answer": "行政国家（行政の肥大化）", "kind": "other"}, {"id": 84, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "法律の委任に基づいて、内閣が制定する政令や各省大臣が制定する省令などの命令を総称して何というか。", "answer": "委任立法", "kind": "other"}, {"id": 85, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "官僚が退職後に、関連する外郭団体や民間企業の幹部として再就職することを何というか。", "answer": "天下り", "kind": "other"}, {"id": 86, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "特定の行政分野に強い影響力を持ち、官僚や業界団体と深く結びついた国会議員を何というか。", "answer": "族議員", "kind": "other"}, {"id": 87, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "行政機関が政令や省令を制定する際、事前に広く国民から意見を公募する手続きを何というか。", "answer": "パブリック・コメント（意見公募手続）", "kind": "other"}, {"id": 88, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "憲法第76条第3項で、すべての裁判官がその独立した良心に従い、何と何のみに拘束されると規定されているか。", "answer": "憲法と法律", "kind": "law"}, {"id": 89, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "行政機関に対する不服申し立てや行政訴訟など、行政権による権力行使の適正さをチェックする裁判を何というか。", "answer": "行政裁判（行政訴訟）", "kind": "other"}, {"id": 90, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "法律や処分が憲法に違反していないかを最終的に判断する権限から、最高裁判所は何と呼ばれるか。", "answer": "憲法の番人", "kind": "law"}, {"id": 91, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "裁判所が実際の訴訟事件を解決する過程においてのみ憲法判断を行う違憲審査制のあり方を何というか。", "answer": "付随的違憲審査制（具体的違憲審査制）", "kind": "other"}, {"id": 92, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "高度に政治性のある国家行為については、裁判所の違憲審査の対象外とし政治判断に委ねるとする法理を何というか。", "answer": "統治行為論", "kind": "other"}, {"id": 93, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "国民が司法に参加し、一般市民から選ばれた裁判員が裁判官と共に刑事裁判の有罪・無罪や量刑を決める制度は何か。", "answer": "裁判員制度", "kind": "system"}, {"id": 94, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "裁判の慎重を期し、冤罪を防ぐために同じ事件について3回まで裁判を受けられる制度を何というか。", "answer": "三審制", "kind": "other"}, {"id": 95, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "最高裁判所の長官は誰によって指名され、誰によって任命されるか。", "answer": "内閣が指名し、天皇が任命する", "kind": "other"}, {"id": 96, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "最高裁判所の裁判官が適任であるかを国民が直接投票で審査する制度を何というか。", "answer": "最高裁判所裁判官の国民審査", "kind": "other"}, {"id": 97, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "裁判官が心身の故障や公の弾劾による場合を除き、罷免されないとする原則を何というか。", "answer": "裁判官の身分保障", "kind": "other"}, {"id": 98, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "第1審の判決に不服として、第2審の裁判所に訴える手続きを何というか。", "answer": "控訴", "kind": "other"}, {"id": 99, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "第2審の判決に不服として、第3審の最高裁判所に訴える手続きを何というか。", "answer": "上告", "kind": "other"}, {"id": 100, "chapter": "第3章：統治機構（国会・内閣・裁判所）", "question": "一般市民から選出された委員が、検察官の不起訴処分が適正であったかを審査する機関を何というか。", "answer": "検察審査会", "kind": "other"}, {"id": 101, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "憲法第92条で定める、地方自治が「団体自治」と「住民自治」に基づいて行われるべきとする原則を何というか。", "answer": "地方自治の本旨", "kind": "other"}, {"id": 102, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "地方公共団体が中央政府から独立して自らの意思と責任で行政を行うことを何というか。", "answer": "団体自治", "kind": "other"}, {"id": 103, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "地方自治の運営が、地域住民の意思に基づいて直接行われることを何というか。", "answer": "住民自治", "kind": "other"}, {"id": 104, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "地方自治の重要性から、イギリスの政治学者ブライスが地方自治を指して表現した有名な言葉は何か。", "answer": "民主主義の学校", "kind": "other"}, {"id": 105, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "住民が地方公共団体の条例の制定・改廃を直接請求する権利（イニシアティブ）に必要な署名数は有権者の何分の1以上か。", "answer": "50分の1以上", "kind": "other"}, {"id": 106, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "条例の制定・改廃の請求（イニシアティブ）は、誰に対して行うか。", "answer": "地方公共団体の首長（知事・市町村長）", "kind": "other"}, {"id": 107, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "住民が監査委員に対して地方公共団体の事務や会計の監査を求める請求に必要な署名数は有権者の何分の1以上か。", "answer": "50分の1以上", "kind": "other"}, {"id": 108, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "議会の解散請求や首長・議員の解職請求（リコール）に必要な署名数は原則として有権者の何分の1以上か。", "answer": "3分の1以上", "kind": "other"}, {"id": 109, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "首長や議員の解職請求（リコール）は、どこに対して行うか。", "answer": "選挙管理委員会", "kind": "system"}, {"id": 110, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "特定の地方公共団体のみに適用される特別な法律を制定する際、憲法第95条に基づいて行われる住民投票を何というか。", "answer": "地方自治特別法の住民投票", "kind": "other"}, {"id": 111, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "1999年に成立し、国と地方を上下・主従関係から対等・協力関係へと改めた法律は何か。", "answer": "地方分権一括法", "kind": "other"}, {"id": 112, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "地方分権一括法によって廃止された、国から地方の首長へ直接委任されていた事務を何というか。", "answer": "機関委任事務", "kind": "system"}, {"id": 113, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "地方分権一括法後に再編された自治体の事務のうち、国が直接関与する全国一律の事務を何というか。", "answer": "法定受託事務", "kind": "other"}, {"id": 114, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "地方公共団体の自主財源である地方税に対し、国から地方格差是正のために配分される使途自由な資金を何というか。", "answer": "地方交付税", "kind": "other"}, {"id": 115, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "国が特定の事業や政策の実施を条件に、使途を指定して地方に支給する資金を何というか。", "answer": "国庫支出金（国庫補助負担金）", "kind": "other"}, {"id": 116, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "衆議院議員選挙で導入されている、小選挙区制と比例代表制を組み合わせた選挙制度を何というか。", "answer": "小選挙区比例代表並立制", "kind": "other"}, {"id": 117, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "1つの選挙区から1人の当選者を選出する選挙制度を何というか。", "answer": "小選挙区制", "kind": "other"}, {"id": 118, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "小選挙区制において、落選者に投じられ議席獲得に反映されなかった無駄な票を何というか。", "answer": "死票", "kind": "other"}, {"id": 119, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "特定の政党に有利になるよう、不公正に選挙区を区割りすることを何というか。", "answer": "ゲリマンダー（ゲリマンダリング）", "kind": "other"}, {"id": 120, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "比例代表制において、各政党の得票数に応じて議席数を計算・配分する数理手法を何というか。", "answer": "ドント方式", "kind": "other"}, {"id": 121, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "参議院の比例代表選挙で採用されている、有権者が政党名または候補者個人名のいずれでも投票できる制度は何か。", "answer": "非拘束名簿式", "kind": "other"}, {"id": 122, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "衆議院の比例代表選挙で採用されている、政党があらかじめ提出した順位通りに当選者が決まる制度は何か。", "answer": "拘束名簿式", "kind": "other"}, {"id": 123, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "衆議院選挙において、同じ候補者が小選挙区と比例代表の両方に立候補できる制度を何というか。", "answer": "重複立候補制度", "kind": "system"}, {"id": 124, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "重複立候補において、小選挙区での落選者の健闘度（得票率）を示す割合を何というか。", "answer": "惜敗率", "kind": "other"}, {"id": 125, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "各選挙区の有権者数あたりの議員数に偏りが生じ、投票価値に不平等が存在する問題を何というか。", "answer": "一票の格差", "kind": "other"}, {"id": 126, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "参議院選挙の一票の格差是正のため、2015年に鳥取・島根および徳島・高知で行われた選挙区の統合を何というか。", "answer": "合区", "kind": "other"}, {"id": 127, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "一票の格差是正のため、都道府県の人口案分に基づいて定数を配分する数理手法（10増10減の根拠）を何というか。", "answer": "アダムズ方式", "kind": "other"}, {"id": 128, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "政治資金の透明性を確保するため、収支の報告や政治献金の制限などを定めた法律は何か。", "answer": "政治資金規正法", "kind": "other"}, {"id": 129, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "政党の健全な発達を助成するため、国庫から政党に対して資金を交付することを定めた1994年成立の法律は何か。", "answer": "政党助成法（政党交付金）", "kind": "other"}, {"id": 130, "chapter": "第4章：地方自治・選挙制度・現代政治", "question": "選挙運動幹部や親族が買収などの選挙違反を行った場合、候補者本人の当選も無効となる制度を何というか。", "answer": "連座制", "kind": "other"}, {"id": 131, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "生産手段の私有、利潤追求の自由、市場機構による資源配分を特徴とする経済体制を何というか。", "answer": "資本主義経済", "kind": "concept:経済"}, {"id": 132, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "生産手段の国有・共有、国家による中央計画経済を特徴とする経済体制を何というか。", "answer": "社会主義経済", "kind": "concept:経済"}, {"id": 133, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "1776年の『国富論』の著者で、市場での自由な競争が適正な資源配分をもたらすと説いた経済学者は誰か。", "answer": "アダム・スミス", "kind": "person"}, {"id": 134, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "アダム・スミスが、市場の自動調節機能を例えて表現した有名な比喩は何か。", "answer": "「見えざる手」", "kind": "other"}, {"id": 135, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "政府が民間の経済活動に干渉せず、市場の自由な競争に委ねるべきだとする思想を何というか。", "answer": "自由放任主義（レッセ・フェール）", "kind": "other"}, {"id": 136, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "1936年の『雇用・利子および貨幣の一般理論』の著者で、政府の積極的な財政介入を主張したイギリスの経済学者は誰か。", "answer": "ケインズ", "kind": "person"}, {"id": 137, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "購買力（金銭的裏付け）を伴う需要のことで、ケインズが政府の創出によって失業を減らすべきとした需要を何というか。", "answer": "有効需要", "kind": "other"}, {"id": 138, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "資本主義の発展に伴う労働者階級の貧困化を批判し、『資本論』で社会主義の理論的基礎を築いた経済学者は誰か。", "answer": "マルクス", "kind": "person"}, {"id": 139, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "経済発展の原動力を、企業家による技術革新や新結合（イノベーション）にあると唱えたオーストリア出身の経済学者は誰か。", "answer": "シュンペーター", "kind": "person"}, {"id": 140, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "1980年代にレーガン政権やサッチャー政権で推進された、規制緩和や民営化、「小さな政府」を目指す経済思想を何というか。", "answer": "新自由主義（マネタリズム）", "kind": "other"}, {"id": 141, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "市場において、需要量と供給量が一致して決定される価格を何というか。", "answer": "均衡価格", "kind": "other"}, {"id": 142, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "価格の上下変動によって、自動的に需要と供給のアンバランスが解消される働きを何というか。", "answer": "価格の自動調節作用（市場機構）", "kind": "system"}, {"id": 143, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "外部性の存在や公共財の不足などにより、市場メカニズムが適正な資源配分を実現できない現象を何というか。", "answer": "市場の失敗", "kind": "other"}, {"id": 144, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "ある経済主体の取引活動が、市場を通さずに第三者に不利益や損失を与える現象を何というか。", "answer": "外部不経済", "kind": "concept:経済"}, {"id": 145, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "道路、公園、警察・消防のように、非排除性と非競合性を持ち、民間の市場では十分に供給されない財を何というか。", "answer": "公共財", "kind": "other"}, {"id": 146, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "特定の事業分野において、市場の売り手が1社または数社に集中している状態をそれぞれ何というか。", "answer": "独占・寡占", "kind": "other"}, {"id": 147, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "同一産業の企業同士が、価格や生産量、販売地域について協定を結ぶ不正な取引行為を何というか。", "answer": "カルテル", "kind": "other"}, {"id": 148, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "不当な取引制限やカルテルを禁止し、市場における公正かつ自由な競争を促進するための1947年制定の法律は何か。", "answer": "独占禁止法", "kind": "other"}, {"id": 149, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "独占禁止法を運用・違反行為の監視を行う、内閣府の外局である独立性の高い行政委員会は何か。", "answer": "公正取引委員会", "kind": "system"}, {"id": 150, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "売り手と買い手の間で、商品に関する情報や知識の量に大きな偏りがある状態を何というか。", "answer": "情報の非対称性", "kind": "other"}, {"id": 151, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "商品を購入した消費者が被害を受けた場合、製造事業者に無過失責任を問えるようにした1994年制定の法律は何か。", "answer": "製造物責任法（PL法）", "kind": "other"}, {"id": 152, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "契約締結後であっても、一定期間内であれば理由を問わず無条件で契約を解除・撤回できる制度を何というか。", "answer": "クーリング・オフ制度", "kind": "system"}, {"id": 153, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "消費者の権利の明確化や、事業者の不当な勧誘による契約の取り消しを定めた2000年成立の法律は何か。", "answer": "消費者契約法", "kind": "other"}, {"id": 154, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "消費者行政を総合的・一元的に推進するため、2009年に内閣府の外局として設置された機関は何か。", "answer": "消費者庁", "kind": "other"}, {"id": 155, "chapter": "第5章：経済体制・市場メカニズム・経済思想", "question": "事業者が提供する商品やサービスの表示・広告が、不当に優良・有利であると誤認させることを規制する法律は何か。", "answer": "景品表示法", "kind": "other"}, {"id": 156, "chapter": "第6章：国民所得・日本経済史", "question": "1年間に「国内」で新たに生み出された付加価値の合計を示すマクロ経済指標は何か。", "answer": "国内総生産（GDP）", "kind": "other"}, {"id": 157, "chapter": "第6章：国民所得・日本経済史", "question": "一国の「国民」が、1年間に国内外から得た所得の合計を示す経済指標は何か。", "answer": "国民総所得（GNI / 旧GNP）", "kind": "other"}, {"id": 158, "chapter": "第6章：国民所得・日本経済史", "question": "GDPから「固定資本減耗（建物や機械の消耗分）」を差し引いた指標を何というか。", "answer": "国内純生産（NDP）", "kind": "other"}, {"id": 159, "chapter": "第6章：国民所得・日本経済史", "question": "国民所得は、「生産」「分配」「支出」のどの側面から計測しても最終的な金額が等しくなるという法則を何というか。", "answer": "三面等価の原則", "kind": "other"}, {"id": 160, "chapter": "第6章：国民所得・日本経済史", "question": "名目GDPから、物価の変動（インフレ・デフレ）の影響を取り除いて計算した実質的な経済成長率を何というか。", "answer": "実質経済成長率", "kind": "other"}, {"id": 161, "chapter": "第6章：国民所得・日本経済史", "question": "GDPのように一定期間に流れた経済活動の量を示す概念を「フロー」と呼ぶのに対し、国富のようにある時点で蓄積されている富の量を何というか。", "answer": "ストック", "kind": "other"}, {"id": 162, "chapter": "第6章：国民所得・日本経済史", "question": "一国全体における実物資産（住宅・機械など）と対外純資産の合計を何というか。", "answer": "国富", "kind": "other"}, {"id": 163, "chapter": "第6章：国民所得・日本経済史", "question": "景気が「回復・好況・後退・不況」という四つの局面を周期的に繰り返す現象を何というか。", "answer": "景気循環（景気変動）", "kind": "other"}, {"id": 164, "chapter": "第6章：国民所得・日本経済史", "question": "約40ヶ月周期で起き、企業の「在庫投資」の変動を原因とする景気循環の波を何というか。", "answer": "キチンの波（短波）", "kind": "other"}, {"id": 165, "chapter": "第6章：国民所得・日本経済史", "question": "約10年周期で起き、企業の「設備投資」の変動を原因とする景気循環の波を何というか。", "answer": "ジュグラーの波（中波）", "kind": "other"}, {"id": 166, "chapter": "第6章：国民所得・日本経済史", "question": "戦後復興期、石炭や鉄鋼などの基幹産業に資金や資材を重点的に投入した経済復興政策を何というか。", "answer": "傾斜生産方式", "kind": "other"}, {"id": 167, "chapter": "第6章：国民所得・日本経済史", "question": "GHQの指令により行われた「財閥解体」「農地改革」と、もう一つの戦後経済民主化政策は何か。", "answer": "労働民主化", "kind": "other"}, {"id": 168, "chapter": "第6章：国民所得・日本経済史", "question": "1950年代半ばから1970年代初頭にかけて、日本が年平均10%前後の高い経済成長を達成した期間を何というか。", "answer": "高度経済成長期", "kind": "other"}, {"id": 169, "chapter": "第6章：国民所得・日本経済史", "question": "高度経済成長期において、大企業と中小企業との間に生産性や賃金水準の著しい格差が存在した状態を何というか。", "answer": "経済の二重構造", "kind": "other"}, {"id": 170, "chapter": "第6章：国民所得・日本経済史", "question": "1973年と1979年の原油価格高騰によって日本経済が打撃を受け、高度経済成長が終焉するきっかけとなった出来事は何か。", "answer": "石油危機（オイルショック）", "kind": "other"}, {"id": 171, "chapter": "第6章：国民所得・日本経済史", "question": "不景気（デフレーション傾向）と物価上昇（インフレーション）が同時に進行する異例の経済現象を何というか。", "answer": "スタグフレーション", "kind": "other"}, {"id": 172, "chapter": "第6章：国民所得・日本経済史", "question": "1980年代後半、地価や株価が実体経済から著しく離れて高騰した経済状態を何というか。", "answer": "バブル経済", "kind": "concept:経済"}, {"id": 173, "chapter": "第6章：国民所得・日本経済史", "question": "1990年代初頭にバブル経済が崩壊した後、金融機関が大量に抱え込んだ回収困難な融資債権を何というか。", "answer": "不良債権", "kind": "concept:権"}, {"id": 174, "chapter": "第6章：国民所得・日本経済史", "question": "不良債権を抱えた銀行がリスク回避のために企業への新規融資を抑制した現象を何というか。", "answer": "貸し渋り（貸しはがし）", "kind": "other"}, {"id": 175, "chapter": "第6章：国民所得・日本経済史", "question": "バブル崩壊以降、日本経済が長期にわたる低成長とデフレに苦しんだ約30年間を指す表現は何か。", "answer": "「失われた30年」", "kind": "other"}, {"id": 176, "chapter": "第6章：国民所得・日本経済史", "question": "小泉純一郎内閣が進めた、郵政民営化や労働規制緩和などに代表される構造改革を何というか。", "answer": "聖域なき構造改革", "kind": "other"}, {"id": 177, "chapter": "第6章：国民所得・日本経済史", "question": "2012年開始の第二次安倍政権が打ち出した「大胆な金融政策」「機動的な財政政策」「成長戦略」からなる経済政策は何か。", "answer": "アベノミクス（三本の矢）", "kind": "other"}, {"id": 178, "chapter": "第6章：国民所得・日本経済史", "question": "消費者物価指数（CPI）が持続的に下落し、景気後退が進行する現象を何というか。", "answer": "デフレーション（デフレ）", "kind": "other"}, {"id": 179, "chapter": "第7章：財政・金融・労働", "question": "財政の三大機能とは、「資源配分」「所得再分配」とあと一つは何か。", "answer": "景気調節（経済安定化）", "kind": "other"}, {"id": 180, "chapter": "第7章：財政・金融・労働", "question": "高所得者ほど高い税率を適用する累進課税制度などによって実現される財政機能は何か。", "answer": "所得再分配", "kind": "other"}, {"id": 181, "chapter": "第7章：財政・金融・労働", "question": "累進課税や社会保障制度を通じて、景気変動の振れ幅を自動的に和らげる財政の仕組みを何というか。", "answer": "ビルト・イン・スタビライザー（自動安定化装置）", "kind": "other"}, {"id": 182, "chapter": "第7章：財政・金融・労働", "question": "景気後退期に減税や公共事業の拡大を行い、需要を刺激する意図的な財政政策を何というか。", "answer": "フィスカ・ポリシー（創出的財政政策）", "kind": "system"}, {"id": 183, "chapter": "第7章：財政・金融・労働", "question": "国の歳入において、国債発行による収入と過去の国債費を除いた「租税収入など」と「施策のための歳出」のバランスを何というか。", "answer": "基礎的財政収支（プライマリーバランス）", "kind": "other"}, {"id": 184, "chapter": "第7章：財政・金融・労働", "question": "税金を課し徴収するには、必ず国会が制定した法律によらなければならないとする原則を何というか。", "answer": "租税法律主義", "kind": "law"}, {"id": 185, "chapter": "第7章：財政・金融・労働", "question": "所得税のように納税義務者と実質的な税負担者が同じ税金を「直接税」というのに対し、消費税のように異なる税金を何というか。", "answer": "間接税", "kind": "other"}, {"id": 186, "chapter": "第7章：財政・金融・労働", "question": "税負担において、所得の低い人ほど収入に対する税負担割合が高くなってしまう消費税などの性質を何というか。", "answer": "逆進性", "kind": "other"}, {"id": 187, "chapter": "第7章：財政・金融・労働", "question": "財政法第4条で原則として禁止されているが、公共事業費などの財源として例外的に発行が認められている国債は何か。", "answer": "建設国債", "kind": "other"}, {"id": 188, "chapter": "第7章：財政・金融・労働", "question": "歳入不足を補うために特例法を制定して発行される国債（赤字国債）を何というか。", "answer": "特例国債", "kind": "other"}, {"id": 189, "chapter": "第7章：財政・金融・労働", "question": "銀行が預けた資金の一部を準備金として残し、残りを貸し付ける行為を繰り返すことで何倍もの預金通貨を創出する仕組みを何というか。", "answer": "信用創造", "kind": "other"}, {"id": 190, "chapter": "第7章：財政・金融・労働", "question": "金融機関を除く一般企業や家計などの経済主体が保有している通貨量の合計を何というか。", "answer": "マネーストック（通貨供給量）", "kind": "other"}, {"id": 191, "chapter": "第7章：財政・金融・労働", "question": "日本銀行が市中銀行に対して国債などを売買し、市場の資金量や金利を調整する金融政策を何というか。", "answer": "公開市場操作（オペレーション）", "kind": "other"}, {"id": 192, "chapter": "第7章：財政・金融・労働", "question": "不景気時、日本銀行が市中銀行から国債を買い取って市場に資金を供給する操作を何というか。", "answer": "買いオペレーション（買いオペ）", "kind": "other"}, {"id": 193, "chapter": "第7章：財政・金融・労働", "question": "日本銀行の三つの顔とは、「発券銀行」「政府の銀行」とあと一つは何か。", "answer": "銀行の銀行", "kind": "other"}, {"id": 194, "chapter": "第7章：財政・金融・労働", "question": "2016年に日本銀行が導入した、民間銀行が日銀に預ける当座預金の一部にマイナスの金利を適用した政策を何というか。", "answer": "マイナス金利政策", "kind": "system"}, {"id": 195, "chapter": "第7章：財政・金融・労働", "question": "労働者の基本的な権利を定めた「労働三法」とは、労働基準法、労働組合法とあと一つは何か。", "answer": "労働関係調整法", "kind": "other"}, {"id": 196, "chapter": "第7章：財政・金融・労働", "question": "労働基準法で定められた、原則的な法定労働時間の上限は1日何時間、1週何時間か。", "answer": "1日8時間、1週40時間", "kind": "other"}, {"id": 197, "chapter": "第7章：財政・金融・労働", "question": "雇用主から不当な労働行為（労働組合への加入を理由とする解雇や不当な団体交渉拒否など）を受けた際、救済の申し立てを行う行政委員会は何か。", "answer": "労働委員会", "kind": "system"}, {"id": 198, "chapter": "第7章：財政・金融・労働", "question": "日本の伝統的な雇用慣行の三本柱とは、「終身雇用」「年功序列賃金」とあと一つは何か。", "answer": "企業内労働組合", "kind": "other"}, {"id": 199, "chapter": "第7章：財政・金融・労働", "question": "雇用形態の違いによる不合理な待遇格差を解消するため、同一の業務内容であれば同じ賃金を支給すべきだとする原則を何というか。", "answer": "同一労働同一賃金", "kind": "other"}, {"id": 200, "chapter": "第7章：財政・金融・労働", "question": "長時間労働の是正や多様な働き方の実現を目指し、2018年に成立した労働関連の一括改正法を何というか。", "answer": "働き方改革関連法", "kind": "other"}];
+const STORAGE_KEY = "koukyou_seikei_quiz_history_true_false_v3";
+const $ = id => document.getElementById(id);
+const sections = ["home","quiz","result","history"];
+let state = loadState(), setQuestions = [], index = 0, sessionCorrect = 0, sessionWrong = 0, sessionLog = [], answered = false, statementTruth = true, shownAnswer = "";
+
+function emptyState(){return {asked:[],records:{},correctTotal:0,wrongTotal:0};}
+let storageWorks = true;
+function loadState(){
+  try {
+    const x=JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+    if(x && Array.isArray(x.asked) && x.records) return x;
+    return emptyState();
+  } catch(e) {
+    storageWorks = false;
+    return emptyState();
+  }
+}
+function saveState(){
+  try {
+    window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    storageWorks = true;
+  } catch(e) {
+    storageWorks = false;
+  }
+  updateStorageNotice();
+  updateHomeStats();
+}
+function updateStorageNotice(){
+  const n=$("storageNotice");
+  if(!n)return;
+  if(storageWorks){
+    n.textContent="○×形式の学習履歴はこのブラウザに保存されます。同じスマートフォンのChromeで続けて利用してください。";
+    n.style.background="#edf9f0";n.style.borderColor="#b7e2c1";n.style.color="#14532d";
+  }else{
+    n.textContent="この開き方ではブラウザの保存機能を利用できません。ページを閉じたり再読み込みしたりすると、学習履歴が消える可能性があります。ChromeでHTMLファイルを開き直してください。";
+    n.style.background="#fff1f1";n.style.borderColor="#f1baba";n.style.color="#991b1b";
+  }
+}
+function show(name){sections.forEach(s=>$(s).classList.toggle("hidden",s!==name));}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function updateHomeStats(){
+  const used=new Set(state.asked);
+  $("remaining").textContent=Math.max(0,QUESTIONS.length-used.size);
+  $("totalCorrect").textContent=state.correctTotal;
+  $("totalWrong").textContent=state.wrongTotal;
+}
+function answerGroup(q){
+  const a=q.answer, s=q.question, k=q.kind;
+  if(k==="person" || /誰か|思想家は誰|経済学者は誰/.test(s)) return "person";
+  if(/^第\d+条$/.test(a) || /何条か|何条に/.test(s)) return "article";
+  if(k==="law") return "law-document";
+  if(k==="system") {
+    if(/委員会$|機関$|銀行$|裁判所$/.test(a)) return "institution";
+    return "system";
+  }
+  if(k.startsWith("concept:")) return k;
+  if(/委員会$|機関$|銀行$|裁判所$/.test(a)) return "institution";
+  if(/制度$|政策$|主義$/.test(a)) return "system";
+  if(/憲法$|宣言$|規約$|条約$|法律$|法$/.test(a)) return "law-document";
+  if(/経済$/.test(a)) return "economic-system";
+  if(/権$/.test(a)) return "right-or-entitlement";
+  return "term";
+}
+function answerShape(q){
+  const a=q.answer;
+  if(/^第\d+条$/.test(a)) return "article";
+  if(/^[0-9０-９].*(時間|日|週|年|％|%|円)/.test(a)) return "quantity";
+  if(/委員会$|機関$|銀行$|裁判所$/.test(a)) return "institution";
+  if(/制度$|政策$/.test(a)) return "system";
+  if(/憲法$|宣言$|規約$|条約$|法律$|法$/.test(a)) return "law-document";
+  if(/経済$/.test(a)) return "economic-system";
+  if(/権$/.test(a)) return "right-or-entitlement";
+  return "term";
+}
+function similarAnswerCandidates(q){
+  // 章をまたいだ誤答は使わない。まず回答の種類が同じものを優先する。
+  const sameChapter=QUESTIONS.filter(x=>x.chapter===q.chapter && x.id!==q.id && x.answer!==q.answer);
+  const group=answerGroup(q);
+  let pool=sameChapter.filter(x=>answerGroup(x)===group);
+  if(pool.length) return shuffle(pool).map(x=>x.answer);
+
+  // 同じ種類が章内にない場合は、回答の表記・形式が近いものを章内から選ぶ。
+  const shape=answerShape(q);
+  pool=sameChapter.filter(x=>answerShape(x)===shape);
+  if(pool.length) return shuffle(pool).map(x=>x.answer);
+
+  // 最後の fallback も同じ章の中だけに限定し、文字数が近い答えを優先する。
+  return shuffle(sameChapter).sort((a,b)=>
+    Math.abs(a.answer.length-q.answer.length)-Math.abs(b.answer.length-q.answer.length)
+  ).map(x=>x.answer);
+}
+function begin(){
+  state=loadState();
+  let unused=QUESTIONS.filter(q=>!state.asked.includes(q.id));
+  if(unused.length===0){
+    state=emptyState();saveState();
+    unused=[...QUESTIONS];
+    alert("全200問を一巡しました。出題履歴を新しい周回としてリセットし、再び1問目から挑戦します。これまでの正答・誤答の累計も新しい周回に切り替わります。");
+  }
+  setQuestions=shuffle(unused).slice(0,20);
+  index=0;sessionCorrect=0;sessionWrong=0;sessionLog=[];
+  show("quiz");renderQuestion();
+}
+function renderQuestion(){
+  answered=false;
+  const q=setQuestions[index];
+  // 実際に画面へ表示した時点で「出題済み」として保存する
+  if(!state.asked.includes(q.id))state.asked.push(q.id);
+  if(!state.records[q.id])state.records[q.id]={attempts:0,correct:0,wrong:0,last:null};
+  saveState();
+  $("progressText").textContent=`第${index+1}問 / ${setQuestions.length}問`;
+  $("scoreText").textContent=`正解 ${sessionCorrect} ・ 不正解 ${sessionWrong}`;
+  $("progressBar").style.width=`${index/setQuestions.length*100}%`;
+  $("qnum").textContent=`問題 ${q.id}`;
+  $("chapter").textContent=q.chapter;
+
+  // 正しい答えを提示する問題と、同じ章・同じ種類から選んだ誤答を提示する問題をランダムに出す
+  statementTruth=Math.random()<0.5;
+  if(statementTruth){
+    shownAnswer=q.answer;
+  }else{
+    const wrongAnswers=similarAnswerCandidates(q);
+    shownAnswer=wrongAnswers.length?wrongAnswers[0]:q.answer;
+    if(shownAnswer===q.answer)statementTruth=true;
+  }
+  $("question").textContent=q.question+"\n\nこの問いの答えは「"+shownAnswer+"」である。";
+  $("feedback").className="feedback hidden";$("feedback").innerHTML="";
+  $("quizActions").classList.add("hidden");
+  $("choices").innerHTML="";
+  ["○","×"].forEach((label)=>{
+    const b=document.createElement("button");
+    b.className="choice";
+    const mark=document.createElement("span");mark.className="letter";mark.textContent=label;
+    const t=document.createElement("span");t.textContent=label==="○"?"正しい":"誤り";
+    b.append(mark,t);
+    b.addEventListener("click",()=>choose(q,label,b));
+    $("choices").appendChild(b);
+  });
+}
+function choose(q,selected,button){
+  if(answered)return;answered=true;
+  const isCorrect=(selected==="○")===statementTruth;
+  [...$("choices").children].forEach(b=>{
+    b.disabled=true;
+    const label=b.querySelector(".letter").textContent;
+    if((label==="○")===statementTruth)b.classList.add("correct");
+  });
+  if(isCorrect){sessionCorrect++;state.correctTotal++;button.classList.add("correct");}
+  else{sessionWrong++;state.wrongTotal++;button.classList.add("wrong");}
+  const rec=state.records[q.id]||{attempts:0,correct:0,wrong:0,last:null};
+  rec.attempts++;rec[isCorrect?"correct":"wrong"]++;rec.last=isCorrect?"正答":"誤答";state.records[q.id]=rec;saveState();
+  sessionLog.push({id:q.id,question:q.question,answer:q.answer,shownAnswer,statementTruth,selected,correct:isCorrect,chapter:q.chapter});
+  $("scoreText").textContent=`正解 ${sessionCorrect} ・ 不正解 ${sessionWrong}`;
+  const f=$("feedback");f.className="feedback "+(isCorrect?"good":"bad");
+  const truthText=statementTruth?"提示された答えは正しいです。":"提示された答えは誤りです。";
+  f.innerHTML=(isCorrect?"<strong>〇 正解！</strong>":"<strong>× 不正解</strong>")+"<p class='explain'></p>";
+  f.querySelector(".explain").textContent=truthText+(statementTruth?"":" 正しい答えは「"+q.answer+"」です。");
+  $("quizActions").classList.remove("hidden");
+  $("nextBtn").textContent=index===setQuestions.length-1?"結果を見る":"次の問題へ進む";
+}
+function next(){
+  if(index<setQuestions.length-1){index++;renderQuestion();}
+  else finish();
+}
+function finish(){
+  $("progressBar").style.width="100%";
+  const attempted=sessionLog.length;
+  $("resultScore").textContent=`${sessionCorrect} / ${attempted}問`;
+  $("sessionCorrect").textContent=sessionCorrect;$("sessionWrong").textContent=sessionWrong;
+  $("sessionRate").textContent=(attempted?Math.round(sessionCorrect/attempted*100):0)+"%";
+  $("resultMessage").textContent="今回の学習結果です。間違えた問題は、正答キーワードを確認して復習しましょう。";
+  const r=$("review");r.innerHTML="<h3>今回の出題内容</h3>";
+  sessionLog.forEach(x=>{const d=document.createElement("details");const s=document.createElement("summary");s.textContent=`問${x.id}：${x.correct?"正答":"誤答"}`;const p=document.createElement("p");p.textContent=`${x.question} 提示された答え：${x.shownAnswer}（${x.statementTruth?"○ 正しい":"× 誤り"}） 正しい答え：${x.answer}`+(x.correct?"":`／回答：${x.selected}`);d.append(s,p);r.append(d);});
+  show("result");
+}
+function showHistory(){
+  state=loadState();$("hAsked").textContent=state.asked.length;$("hCorrect").textContent=state.correctTotal;$("hWrong").textContent=state.wrongTotal;
+  const list=$("historyList");list.innerHTML="";
+  QUESTIONS.filter(q=>state.records[q.id]).sort((a,b)=>a.id-b.id).forEach(q=>{
+    const rec=state.records[q.id],d=document.createElement("details"),s=document.createElement("summary"),p=document.createElement("p");
+    s.textContent=`問${q.id}｜${rec.last||"未回答"}｜出題 ${rec.attempts}回`;
+    p.textContent=`${q.question} 正答：${q.answer}（正答 ${rec.correct}回・誤答 ${rec.wrong}回）`;
+    d.append(s,p);list.append(d);
+  });
+  if(!state.asked.length)list.textContent="まだ学習履歴はありません。";
+  show("history");
+}
+$("startBtn").addEventListener("click",begin);
+$("historyBtn").addEventListener("click",showHistory);
+$("nextBtn").addEventListener("click",next);
+$("endBtn").addEventListener("click",finish);
+$("homeBtn").addEventListener("click",()=>{updateHomeStats();show("home");});
+$("againBtn").addEventListener("click",begin);
+$("historyBack").addEventListener("click",()=>{updateHomeStats();show("home");});
+$("resetBtn").addEventListener("click",()=>{if(confirm("出題・正答・誤答の履歴をすべて削除します。よろしいですか？")){state=emptyState();saveState();showHistory();}});
+updateHomeStats();
+updateStorageNotice();
+</script>
+</body></html>
